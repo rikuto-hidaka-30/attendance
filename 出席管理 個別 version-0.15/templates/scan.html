@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出席読み取り</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="scan-page">
+    <section class="scan-card">
+      <p class="eyebrow">STEP 2 / ATTENDANCE</p>
+      <h1>タグを読み取る</h1>
+      <p class="lead">登録済みのタグを読み取ると、個別の登録画面に進みます。</p>
+
+      <div class="reader-visual" aria-hidden="true">
+        <div class="reader-wave"></div>
+        <div class="reader-core">NFC</div>
+      </div>
+
+      <div class="status-box">
+        <span id="status-dot"></span>
+        <strong id="scan-status">NFC リーダーを起動しています...</strong>
+      </div>
+      <p class="subtle" id="scan-detail">attendance.xlsx の students シートの card_id と照合します。</p>
+
+      <div class="button-row">
+        <button class="primary-button" type="button" id="start-button">読み取り開始</button>
+        <button class="secondary-button" type="button" id="stop-button">停止</button>
+        <a class="secondary-link" href="/">タグ登録へ</a>
+      </div>
+    </section>
+  </main>
+  <script src="/static/main.js"></script>
+</body>
+</html>

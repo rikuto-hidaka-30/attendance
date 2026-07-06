@@ -1,0 +1,416 @@
+ .tag-shell {
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+ }
+
+ .topbar {
+     height: 58px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 0 28px;
+     border-bottom: 1px solid var(--line);
+     background: rgba(8, 123, 255, 0.1);
+     backdrop-filter: blur(18px);
+     flex-shrink: 0;
+ }
+
+ .brand {
+     font-size: 18px;
+     font-weight: 500;
+ }
+
+ .back-btn {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     font-size: 13px;
+     color: var(--muted);
+     text-decoration: none;
+     padding: 6px 14px;
+     border: 1px solid var(--line);
+     border-radius: 8px;
+     transition: color .2s, border-color .2s;
+ }
+
+ .back-btn:hover {
+     color: var(--cyan);
+     border-color: var(--cyan);
+ }
+
+ /* ── メインレイアウト ── */
+ .tag-body {
+     flex: 1;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     padding: 48px 24px;
+     gap: 32px;
+ }
+
+ .tag-heading {
+     text-align: center;
+ }
+
+ .tag-heading h1 {
+     font-size: 26px;
+     font-weight: 700;
+     margin-bottom: 8px;
+ }
+
+ .tag-heading p {
+     font-size: 14px;
+     color: var(--muted);
+ }
+
+ /* ── カード ── */
+ .tag-card {
+     background: rgba(255, 255, 255, .04);
+     border: 1px solid var(--line);
+     border-radius: 18px;
+     padding: 32px 36px;
+     width: 100%;
+     max-width: 520px;
+     display: flex;
+     flex-direction: column;
+     gap: 24px;
+ }
+
+ /* ── NFCスキャンエリア ── */
+ .scan-area {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 16px;
+     padding: 28px;
+     border: 1.5px dashed rgba(8, 123, 255, .4);
+     border-radius: 14px;
+     background: rgba(8, 123, 255, .05);
+     transition: border-color .3s, background .3s;
+ }
+
+ .scan-area.scanning {
+     border-color: rgba(8, 123, 255, .8);
+     background: rgba(8, 123, 255, .1);
+ }
+
+ .scan-area.detected {
+     border-color: rgba(52, 211, 153, .8);
+     background: rgba(52, 211, 153, .08);
+ }
+
+ .scan-icon {
+     width: 64px;
+     height: 64px;
+     color: var(--accent);
+     opacity: .7;
+     transition: opacity .3s, color .3s;
+ }
+
+ .scan-area.scanning .scan-icon {
+     opacity: 1;
+     animation: scan-pulse 1.8s ease-in-out infinite;
+ }
+
+ .scan-area.detected .scan-icon {
+     color: #34d399;
+     opacity: 1;
+     animation: none;
+ }
+
+ @keyframes scan-pulse {
+
+     0%,
+     100% {
+         transform: scale(1);
+     }
+
+     50% {
+         transform: scale(1.08);
+     }
+ }
+
+ .scan-label {
+     font-size: 14px;
+     font-weight: 600;
+     color: var(--muted);
+     transition: color .3s;
+ }
+
+ .scan-area.scanning .scan-label {
+     color: var(--cyan);
+ }
+
+ .scan-area.detected .scan-label {
+     color: #34d399;
+ }
+
+ .tag-id-display {
+     font-family: 'JetBrains Mono', 'Courier New', monospace;
+     font-size: 22px;
+     font-weight: 700;
+     letter-spacing: 3px;
+     color: var(--text);
+     background: rgba(0, 0, 0, .25);
+     border: 1px solid rgba(255, 255, 255, .1);
+     border-radius: 10px;
+     padding: 12px 24px;
+     min-width: 260px;
+     text-align: center;
+     transition: border-color .3s;
+ }
+
+ .tag-id-display.has-value {
+     border-color: rgba(52, 211, 153, .5);
+     color: black;
+ }
+
+ /* ── ボタン群 ── */
+ .scan-btns {
+     display: flex;
+     gap: 10px;
+ }
+
+ .btn-scan-start {
+     flex: 1;
+     padding: 11px 0;
+     padding-left: 80px;
+     border-radius: 10px;
+     border: none;
+     background: var(--button);
+     color: #000;
+     font-family: inherit;
+     font-size: 14px;
+     font-weight: 700;
+     cursor: pointer;
+     transition: background .2s, transform .15s;
+ }
+
+ .btn-scan-start:hover {
+     background: var(--button-hover);
+     transform: translateY(-1px);
+ }
+
+ .btn-scan-stop {
+     flex: 1;
+     padding: 11px 0;
+     padding-left: 80px;
+     border-radius: 10px;
+     border: 1px solid var(--line-strong);
+     background: transparent;
+     color: var(--muted);
+     font-family: inherit;
+     font-size: 14px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: border-color .2s, color .2s;
+ }
+
+ .btn-scan-stop:hover {
+     border-color: #f87171;
+     color: #f87171;
+ }
+
+ .btn-scan-clear {
+     padding: 11px 20px;
+     border-radius: 10px;
+     border: 1px solid var(--line);
+     background: transparent;
+     color: var(--muted-soft);
+     font-family: inherit;
+     font-size: 14px;
+     cursor: pointer;
+     transition: border-color .2s, color .2s;
+ }
+
+ .btn-scan-clear:hover {
+     border-color: #f87171;
+     color: #f87171;
+ }
+
+ /* ── セパレーター ── */
+ .or-sep {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     color: var(--muted-soft);
+     font-size: 13px;
+ }
+
+ .or-sep::before,
+ .or-sep::after {
+     content: '';
+     flex: 1;
+     height: 1px;
+     background: var(--line);
+ }
+
+ /* ── 手入力フィールド ── */
+ .field-label {
+     font-size: 14px;
+     font-weight: 600;
+     color: var(--muted);
+     margin-bottom: 6px;
+ }
+
+ .field-input {
+     width: 100%;
+     padding: 11px 14px;
+     border-radius: 10px;
+     border: 1px solid rgba(8, 123, 255, .3);
+     background: rgba(255, 255, 255, .05);
+     color: var(--text);
+     font-family: 'JetBrains Mono', 'Courier New', monospace;
+     font-size: 15px;
+     font-weight: 700;
+     letter-spacing: 1px;
+     transition: border-color .2s;
+     box-sizing: border-box;
+ }
+
+ .field-input:focus {
+     outline: none;
+     border-color: rgba(8, 123, 255, .7);
+ }
+
+ .field-input::placeholder {
+     color: var(--muted-soft);
+     letter-spacing: 0;
+     font-family: inherit;
+ }
+
+
+ /* ── 登録ボタン ── */
+ .btn-register {
+     width: 100%;
+     padding: 14px 0;
+     border-radius: 12px;
+     border: none;
+     background: var(--button);
+     color: #000;
+     font-family: inherit;
+     font-size: 16px;
+     font-weight: 700;
+     cursor: pointer;
+     transition: background .2s, transform .15s, opacity .2s;
+ }
+
+ .btn-register:hover:not(:disabled) {
+     background: var(--button-hover);
+     transform: translateY(-1px);
+ }
+
+ .btn-register:disabled {
+     opacity: .4;
+     cursor: not-allowed;
+ }
+
+ /* ── 結果トースト ── */
+ .toast {
+     position: fixed;
+     bottom: 32px;
+     left: 50%;
+     transform: translateX(-50%) translateY(80px);
+     padding: 14px 28px;
+     border-radius: 12px;
+     font-size: 15px;
+     font-weight: 600;
+     opacity: 0;
+     transition: transform .35s ease, opacity .35s ease;
+     pointer-events: none;
+     white-space: nowrap;
+     z-index: 999;
+ }
+
+ .toast.show {
+     transform: translateX(-50%) translateY(0);
+     opacity: 1;
+ }
+
+ .toast.success {
+     background: rgba(52, 211, 153, .2);
+     border: 1px solid rgba(52, 211, 153, .6);
+     color: #34d399;
+ }
+
+ .toast.error {
+     background: rgba(248, 113, 113, .15);
+     border: 1px solid rgba(248, 113, 113, .5);
+     color: #f87171;
+ }
+
+ /* ── 登録済みリスト ── */
+ .reg-list-section {
+     width: 100%;
+     max-width: 520px;
+ }
+
+ .reg-list-title {
+     font-size: 14px;
+     font-weight: 600;
+     color: var(--muted);
+     margin-bottom: 12px;
+     display: flex;
+     align-items: center;
+     gap: 8px;
+ }
+
+ .reg-list-title::after {
+     content: '';
+     flex: 1;
+     height: 1px;
+     background: var(--line);
+ }
+
+ .reg-table {
+     width: 100%;
+     border-collapse: collapse;
+     font-size: 13px;
+ }
+
+ .reg-table th {
+     text-align: left;
+     padding: 8px 12px;
+     color: var(--muted);
+     border-bottom: 1px solid var(--line);
+     font-weight: 600;
+     font-size: 12px;
+ }
+
+ .reg-table td {
+     padding: 10px 12px;
+     border-bottom: 1px solid rgba(255, 255, 255, .05);
+     color: var(--text);
+ }
+
+ .reg-table tr:hover td {
+     background: rgba(255, 255, 255, .03);
+ }
+
+ .tag-mono {
+     font-family: 'JetBrains Mono', monospace;
+     font-size: 12px;
+     color: var(--cyan);
+     letter-spacing: 1px;
+ }
+
+ .tag-empty {
+     color: var(--muted-soft);
+     font-size: 12px;
+     font-style: italic;
+ }
+
+ .badge-course {
+     display: inline-block;
+     font-size: 11px;
+     padding: 2px 8px;
+     border-radius: 999px;
+     background: rgba(8, 123, 255, .15);
+     color: var(--cyan);
+     border: 1px solid rgba(8, 123, 255, .3);
+ }
+
+ #new-student-note {
+    font-size: 14px;
+ }

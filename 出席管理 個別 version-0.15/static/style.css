@@ -1,0 +1,562 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  color: #1f2937;
+  background: #eef3f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.scan-page,
+.register-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.scan-card,
+.person-panel {
+  width: min(720px, 100%);
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  box-shadow: 0 22px 60px rgba(31, 41, 55, 0.12);
+  padding: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.lead,
+.subtle,
+.result-text {
+  color: #5b6777;
+  line-height: 1.7;
+}
+
+.reader-visual {
+  height: 220px;
+  display: grid;
+  place-items: center;
+  margin: 24px 0;
+  border: 1px solid #dce7f2;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f7fbff, #edf7f2);
+  position: relative;
+  overflow: hidden;
+}
+
+.reader-wave {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 3px solid #2aa876;
+  border-radius: 50%;
+  animation: pulse 1.8s infinite;
+}
+
+.reader-core {
+  width: 116px;
+  height: 116px;
+  display: grid;
+  place-items: center;
+  background: #12355b;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  z-index: 1;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(0.72);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.status-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+}
+
+#status-dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #2aa876;
+}
+
+#status-dot[data-mode="error"] {
+  background: #dc2626;
+}
+
+#status-dot[data-mode="done"] {
+  background: #16a34a;
+}
+
+.field-label {
+  display: block;
+  margin: 24px 0 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.name-input {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 18px;
+}
+
+.name-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  outline: none;
+}
+
+.reader-visual.compact {
+  height: 170px;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button,
+.register-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 22px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button,
+.register-button {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.secondary-link {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0 22px;
+  background: #e5e7eb;
+  color: #1f2937;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-button {
+  width: 100%;
+  min-height: 68px;
+  margin-top: 26px;
+  font-size: 22px;
+}
+
+.register-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.student-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 0;
+}
+
+.student-info div {
+  padding: 16px;
+  border: 1px solid #dbe4ee;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.student-info dt {
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.student-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ── スキャン待機画面 追加スタイル ── */
+.scan-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.scan-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 40px;
+}
+
+/* ── 見出し ── */
+.scan-heading {
+  text-align: center;
+}
+
+.scan-heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+  margin-bottom: 8px;
+}
+
+.scan-heading p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ── NFC アニメーション円 ── */
+.scan-orbit {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  flex-shrink: 0;
+}
+
+.orbit-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(8, 123, 255, .18) 0%, transparent 70%);
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(8, 123, 255, .55);
+  animation: orbit-pulse 2.4s ease-in-out infinite;
+}
+
+.orbit-ring-2 {
+  position: absolute;
+  inset: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(5, 184, 255, .35);
+  animation: orbit-pulse 2.4s ease-in-out infinite .4s;
+}
+
+@keyframes orbit-pulse {
+
+  0%,
+  100% {
+    opacity: .9;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .4;
+    transform: scale(.96);
+  }
+}
+
+.orbit-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-icon svg {
+  width: 120px;
+  height: 120px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 18px rgba(8, 123, 255, .6));
+  transition: color .3s, filter .3s;
+}
+
+.orbit-icon svg.success {
+  color: #34d399;
+  filter: drop-shadow(0 0 18px rgba(53, 102, 194, 0.7));
+}
+
+.orbit-icon svg.error {
+  color: #f87171;
+  filter: drop-shadow(0 0 18px rgba(248, 113, 113, .6));
+}
+
+/* ── ステータスバッジ ── */
+.scan-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(8, 123, 255, .15);
+  border: 1px solid rgba(8, 123, 255, .4);
+  color: var(--cyan);
+  transition: all .3s;
+}
+
+.status-badge.success {
+  background: rgba(52, 211, 153, .15);
+  border-color: rgba(52, 211, 153, .5);
+  color: #34d399;
+}
+
+.status-badge.error {
+  background: rgba(248, 113, 113, .12);
+  border-color: rgba(248, 113, 113, .4);
+  color: #f87171;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 1.6s infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1
+  }
+
+  50% {
+    opacity: .3
+  }
+}
+
+.status-sub {
+  font-size: 13px;
+  color: var(--muted-soft);
+}
+
+/* ── NFC開始/停止ボタン ── */
+.nfc-toggle {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-nfc-start {
+  padding: 12px 32px;
+  border-radius: 10px;
+  border: none;
+  background: var(--button);
+  color: #000;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+
+.btn-nfc-start:hover {
+  background: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+.btn-nfc-stop {
+  padding: 12px 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+
+.btn-nfc-stop:hover {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+/* ── 未登録タグ通知 ── */
+.unregistered-card {
+  background: rgba(248, 113, 113, .1);
+  border: 1px solid rgba(248, 113, 113, .4);
+  border-radius: 14px;
+  padding: 20px 24px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  display: none;
+}
+
+.unregistered-card.show {
+  display: block;
+}
+
+.unregistered-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f87171;
+  margin-bottom: 8px;
+}
+
+.unregistered-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(0, 0, 0, .3);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin: 10px 0;
+  display: inline-block;
+  letter-spacing: 2px;
+}
+
+.unregistered-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── 学生選択リンク ── */
+.manual-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 199, 230, .3);
+  padding-bottom: 2px;
+  transition: color .2s;
+}
+
+.manual-link:hover {
+  color: var(--cyan);
+}
+
+.topbar {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 123, 255, 0.1);
+  backdrop-filter: blur(18px);
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+
+  .scan-page,
+  .register-page {
+    padding: 16px;
+  }
+
+  .scan-card,
+  .person-panel {
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .student-info {
+    grid-template-columns: 1fr;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+}

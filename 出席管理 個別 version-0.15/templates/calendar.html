@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出席カレンダー</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/calendar.css">
+  <script src="/static/calendar.js"></script>
+</head>
+<body>
+
+<!-- トップバー -->
+<header class="cal-topbar">
+  <div class="cal-brand">
+    <div class="cal-brand-icon">📆</div>
+    出席カレンダー
+  </div>
+  <!-- <button id="theme-toggle" class="theme-toggle">🌙</button> -->
+  <a href="/register" class="btn-back-cal" onclick="goBack()">← 登録画面へ戻る</a>
+</header>
+
+<!-- 学生バナー -->
+<div class="student-banner">
+  <div class="banner-avatar">👤</div>
+  <div>
+    <div class="banner-name">
+      <span id="b-name">—</span>
+      <span class="banner-badge" id="b-course">—</span>
+    </div>
+    <div class="banner-meta">学籍番号：<span id="b-id">—</span></div>
+  </div>
+  <div class="banner-stats">
+    <!-- <div class="stat-chip">
+      <div class="stat-chip-val green" id="stat-present">—</div>
+      <div class="stat-chip-lbl">🟢 出席</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val red" id="stat-absent">—</div>
+      <div class="stat-chip-lbl">🔴 欠席</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val yellow" id="stat-partial">—</div>
+      <div class="stat-chip-lbl">⚠️ 未登録</div>
+    </div> -->
+  </div>
+</div>
+
+<!-- カレンダー本体 -->
+<div class="cal-body">
+  <div class="cal-card">
+    <div class="cal-header">
+      <div class="cal-month" id="cal-month">—</div>
+      <div class="cal-nav">
+        <button class="btn-nav" onclick="changeMonth(-1)">‹</button>
+        <button class="btn-nav" onclick="changeMonth(1)">›</button>
+      </div>
+    </div>
+
+    <div class="cal-legend">
+      <div class="legend-item"><div class="legend-dot green"></div>出席時間</div>
+      <div class="legend-item"><div class="legend-dot red"></div>退席時間</div>
+      <div class="legend-item"><div class="legend-dot yellow"></div>出席中</div>
+    </div>
+
+    <div class="cal-weekdays">
+      <div class="cal-weekday sun">日</div>
+      <div class="cal-weekday">月</div>
+      <div class="cal-weekday">火</div>
+      <div class="cal-weekday">水</div>
+      <div class="cal-weekday">木</div>
+      <div class="cal-weekday">金</div>
+      <div class="cal-weekday sat">土</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</div>
+
+<!-- 日付詳細モーダル -->
+<div class="detail-overlay" id="detail-overlay" style="display:none" onclick="closeDetail(event)">
+  <div class="detail-panel">
+    <div class="detail-head">
+      <div class="detail-date" id="detail-date">—</div>
+      <button class="detail-close" onclick="closeDetail()">×</button>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+  </div>
+</div>
+
+</body>
+</html>

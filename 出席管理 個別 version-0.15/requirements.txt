@@ -1,0 +1,3 @@
+nfcpy
+openpyxl
+flask

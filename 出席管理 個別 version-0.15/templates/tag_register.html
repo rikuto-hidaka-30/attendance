@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タグ登録</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/tag_register.css">
+  <script src="/static/tag_register.js"></script>
+</head>
+<body>
+<div class="tag-shell">
+  <header class="topbar">
+    <div class="brand">タグ登録</div>
+    <a href="/" class="back-btn">← 読み取り画面へ戻る</a>
+  </header>
+
+  <div class="tag-body">
+    <div class="tag-heading">
+      <h1>タグ登録</h1>
+      <p>タグをスキャンして学生を選択し、登録してください</p>
+    </div>
+
+    <!-- 登録フォームカード -->
+    <div class="tag-card">
+
+      <!-- NFCスキャンエリア -->
+      <div>
+        <div class="field-label">① タグをスキャン</div>
+        <div class="scan-area" id="scan-area">
+          <svg class="scan-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="10" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M16 8.5a5.5 5.5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="8" cy="12" r="2" fill="currentColor" opacity=".7"/>
+          </svg>
+          <span class="scan-label" id="scan-label">スキャン待機中</span>
+          <div class="tag-id-display" id="tag-id-display">—</div>
+        </div>
+        <div class="scan-btns" style="margin-top:12px">
+          <button class="btn-scan-start" id="btn-scan-start" onclick="startScan()">▶ スキャン開始</button>
+          <button class="btn-scan-stop"  id="btn-scan-stop"  onclick="stopScan()" style="display:none">⏹ 停止</button>
+          <button class="btn-scan-clear" onclick="clearTag()" title="クリア">✕ 削除</button>
+        </div>
+      </div>
+
+      <!-- 手入力セパレーター -->
+      <!-- <div class="or-sep">または手入力</div> -->
+
+      <!-- 手入力フィールド -->
+      <div>
+        <div class="field-label">タグID</div>
+        <input
+          type="text"
+          class="field-input"
+          id="manual-tag-input"
+          placeholder=""
+          oninput="onManualInput(this.value)"
+          maxlength="30"
+        >
+        <p id="tag-duplicate-note" style="font-size:13px;color:#f87171;margin-top:8px;display:none"></p>
+      </div>
+
+      <!-- 学生情報入力 -->
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="field-label">② 学生情報を入力</div>
+        <input
+          type="text"
+          class="field-input"
+          id="student-name-input"
+          placeholder="氏名"
+          oninput="onStudentInput()"
+          autocomplete="off"
+          style="font-family: inherit; letter-spacing: 0;"
+        >
+        <div style="display:flex;gap:10px">
+          <input
+            type="text"
+            class="field-input"
+            id="student-id-input"
+            placeholder="学生ID"
+            style="font-family: inherit; letter-spacing: 0; flex:1"
+          >
+          <input
+            type="text"
+            class="field-input"
+            id="student-course-input"
+            placeholder="コース（例: 情報システム科）"
+            style="font-family: inherit; letter-spacing: 0; flex:2"
+          >
+        </div>
+        <p id="new-student-note">
+          ⚠️ 登録学生一覧にない学生は、新規学生として追加されます
+        </p>
+        <!-- <p id="new-student-note" style="font-size:12px;color:var(--muted-soft);margin:0;display:none">
+          ⚠️ 登録済み一覧にない学生名は、新規学生として追加されます
+        </p> -->
+      </div>
+
+      <!-- 登録ボタン -->
+      <button class="btn-register" id="btn-register" onclick="doRegister()" disabled>
+        タグを登録する
+      </button>
+    </div>
+
+    <!-- 登録済み学生リスト -->
+    <div class="reg-list-section">
+      <div class="reg-list-title">登録学生一覧</div>
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th>学生ID</th>
+            <th>氏名</th>
+            <th>コース</th>
+            <th>タグID</th>
+          </tr>
+        </thead>
+        <tbody id="student-table-body">
+          <tr><td colspan="4" style="color:var(--muted-soft);text-align:center;padding:20px">読み込み中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- トースト -->
+<div class="toast" id="toast"></div>
+
+</body>
+</html>

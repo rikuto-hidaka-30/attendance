@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出席登録管理アプリ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="scan-shell app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand">読み取り画面</span>
+    </div>
+    <a href="/tag-register" class="manual-link">🏷️ 登録画面へ</a>
+  </header>
+
+  <!-- スキャンエリア -->
+  <div class="scan-body">
+
+    <div class="scan-heading">
+      <h1>タグをかざしてください</h1>
+      <p>学生タグをリーダーにかざすと出席登録画面へ移動します</p>
+    </div>
+
+    <!-- NFC アニメーション円 -->
+    <div class="scan-orbit">
+      <div class="orbit-bg"></div>
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring-2"></div>
+      <div class="orbit-icon">
+        <svg id="orbit-svg" viewBox="0 0 24 24" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <!-- NFC アイコン -->
+          <rect x="3" y="5" width="10" height="14" rx="1.5"
+                stroke="currentColor" stroke-width="1.6"/>
+          <path d="M16 8.5a5.5 5.5 0 0 1 0 7"
+                stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round"/>
+          <path d="M19 6a9 9 0 0 1 0 12"
+                stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round"/>
+          <circle cx="8" cy="12" r="2"
+                  fill="currentColor" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ステータス -->
+    <div class="scan-status">
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot"></span>
+        <span id="status-text">読み取りを開始してください</span>
+      </div>
+      <p class="status-sub" id="status-sub">下のボタンを押すと読み取りが始まります</p>
+    </div>
+
+    <!-- NFC 開始/停止 -->
+    <div class="nfc-toggle">
+      <button class="btn-nfc-start" id="btn-start" onclick="startNfc()">▶ 読み取り開始</button>
+      <button class="btn-nfc-stop"  id="btn-stop"  onclick="stopNfc()" style="display:none">⏹ 停止</button>
+    </div>
+
+    <!-- 未登録タグ通知 -->
+    <div class="unregistered-card" id="unreg-card">
+      <div class="unregistered-title">⚠️ 未登録のタグです</div>
+      <div class="unregistered-id" id="unreg-id">—</div>
+      <div class="unregistered-sub">このタグはまだ学生に紐付けられていません。<br>管理者が学生選択画面から登録できます。</div>
+    </div>
+
+    <!-- タグ登録ページへのリンク -->
+    <!-- <a href="/tag-register" class="manual-link">🏷️ タグ登録・管理画面へ</a> -->
+
+  </div>
+</div>
+
+<script>
+let nfcRunning = false;
+let prevStatus = "";
+
+async function startNfc() {
+  await fetch('/api/nfc/start', { method: 'POST' });
+  nfcRunning = true;
+  document.getElementById('btn-start').style.display = 'none';
+  document.getElementById('btn-stop').style.display  = '';
+  setDot('active');
+  setBadge('waiting', '読み取り待機中...');
+  document.getElementById('status-sub').textContent = 'タグをリーダーにかざしてください';
+}
+
+async function stopNfc() {
+  await fetch('/api/nfc/stop', { method: 'POST' });
+  nfcRunning = false;
+  document.getElementById('btn-start').style.display = '';
+  document.getElementById('btn-stop').style.display  = 'none';
+  setDot('idle');
+  setBadge('idle', 'NFCを開始してください');
+  document.getElementById('status-sub').textContent = '下のボタンを押すと読み取りが始まります';
+}
+
+function setDot(mode) {
+  const dot = document.getElementById('nfc-dot');
+  const lbl = document.getElementById('nfc-lbl');
+  if (mode === 'active') {
+    dot.style.background  = '#34d399';
+    dot.style.boxShadow   = '0 0 8px #34d399';
+    dot.style.animation   = 'blink 1.6s infinite';
+    lbl.textContent = '読み取り中';
+  } else if (mode === 'error') {
+    dot.style.background  = '#f87171';
+    dot.style.boxShadow   = '0 0 8px #f87171';
+    dot.style.animation   = 'none';
+    lbl.textContent = 'エラー';
+  } else {
+    dot.style.background  = '#4b5c7e';
+    dot.style.boxShadow   = 'none';
+    dot.style.animation   = 'none';
+    lbl.textContent = '停止中';
+  }
+}
+
+function setBadge(type, text) {
+  const badge = document.getElementById('status-badge');
+  const span  = document.getElementById('status-text');
+  badge.className = 'status-badge' + (type === 'success' ? ' success' : type === 'error' ? ' error' : '');
+  span.textContent = text;
+}
+
+function setOrbitIcon(type) {
+  const svg = document.getElementById('orbit-svg');
+  svg.className = type === 'success' ? 'success' : type === 'error' ? 'error' : '';
+}
+
+async function poll() {
+  try {
+    const r = await fetch('/api/status');
+    const s = await r.json();
+
+    nfcRunning = s.nfc_running;
+
+    // タグ検出 → 登録画面へ自動遷移
+    if (s.just_detected && s.detected_student) {
+      setBadge('success', `✅ ${s.detected_student.name} を認識`);
+      setOrbitIcon('success');
+      document.getElementById('status-sub').textContent = '登録画面へ移動します...';
+      document.getElementById('unreg-card').classList.remove('show');
+      // 学生情報をセッションに持たせて遷移
+      sessionStorage.setItem('student', JSON.stringify(s.detected_student));
+      setTimeout(() => { window.location.href = '/register'; }, 800);
+      return; // ポーリング停止
+    }
+
+    // 未登録タグ
+    if (s.error && s.error.startsWith('unregistered:')) {
+      const cardId = s.error.replace('unregistered:', '');
+      setBadge('error', '未登録タグです');
+      setOrbitIcon('error');
+      document.getElementById('unreg-id').textContent = cardId;
+      document.getElementById('unreg-card').classList.add('show');
+      document.getElementById('status-sub').textContent = '学生に紐付けされていないタグです';
+      setTimeout(() => {
+        setOrbitIcon('');
+        setBadge('waiting', '読み取り待機中...');
+        document.getElementById('status-sub').textContent = 'タグをリーダーにかざしてください';
+      }, 4000);
+    } else if (s.nfc_running) {
+      document.getElementById('unreg-card').classList.remove('show');
+    }
+
+    // NFC停止中に戻っていたらボタン状態を戻す
+    if (!s.nfc_running && nfcRunning) {
+      document.getElementById('btn-start').style.display = '';
+      document.getElementById('btn-stop').style.display  = 'none';
+      setDot('idle');
+      nfcRunning = false;
+    }
+
+  } catch(e) {}
+  setTimeout(poll, 800);
+}
+
+poll();
+</script>
+</body>
+</html>
